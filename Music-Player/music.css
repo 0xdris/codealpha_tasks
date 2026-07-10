@@ -1,0 +1,251 @@
+  /* ==========================================================
+     DESIGN TOKENS
+     Subject: a cassette tape deck. The signature move is that
+     the two reel radii physically represent playback progress,
+     the way a real cassette's tape visibly moves from one hub
+     to the other as a song plays.
+     ========================================================== */
+  :root {
+    --body-bg: #1c1420;
+    --deck-top: #3b2440;
+    --deck-bottom: #201322;
+    --window-bg: #f4ead6;
+    --reel-line: #3b2b30;
+    --text-cream: #f4ead6;
+    --text-muted: #a8949c;
+    --accent-amber: #e2973f;
+    --accent-teal: #52918a;
+    --font-display: 'Bricolage Grotesque', sans-serif;
+    --font-ui: 'Sora', sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+      radial-gradient(circle at 50% 15%, #402a46 0%, #150e18 70%);
+    font-family: var(--font-ui);
+    padding: 24px;
+  }
+
+  .deck {
+    width: 380px;
+    max-width: 100%;
+    background: linear-gradient(165deg, var(--deck-top) 0%, var(--deck-bottom) 100%);
+    border-radius: 24px;
+    padding: 22px;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.06);
+  }
+
+  .brand {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 2px 4px 14px;
+  }
+  .brand .name {
+    font-family: var(--font-ui);
+    font-weight: 800;
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-cream);
+    opacity: 0.85;
+  }
+  .brand .model {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+  }
+
+  /* ---------------- Cassette window ---------------- */
+  .window {
+    background: var(--window-bg);
+    border-radius: 14px;
+    padding: 14px 10px 10px;
+    box-shadow: inset 0 2px 10px rgba(0,0,0,0.25);
+    margin-bottom: 16px;
+  }
+
+  .reels-svg { display: block; width: 100%; height: auto; }
+
+  .hub {
+    transform-origin: center;
+    animation: spin 3.2s linear infinite;
+    animation-play-state: paused;
+  }
+  .window.playing .hub { animation-play-state: running; }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .vu-bars { display: flex; align-items: flex-end; gap: 3px; height: 22px; margin-top: 8px; padding: 0 4px; }
+  .vu-bars .bar {
+    flex: 1;
+    background: var(--accent-teal);
+    border-radius: 2px 2px 0 0;
+    height: 3px;
+    transition: height 0.08s ease-out;
+    opacity: 0.85;
+  }
+
+  /* ---------------- Track info ---------------- */
+  .track-info { padding: 2px 6px 14px; }
+  .track-title {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 20px;
+    color: var(--text-cream);
+    line-height: 1.2;
+    margin-bottom: 2px;
+  }
+  .track-artist {
+    font-family: var(--font-ui);
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  /* ---------------- Progress ---------------- */
+  .progress-row { padding: 0 6px 14px; }
+  .progress-track {
+    position: relative;
+    height: 6px;
+    background: rgba(244, 234, 214, 0.15);
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  .progress-fill {
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 0%;
+    background: var(--accent-amber);
+    border-radius: 4px;
+  }
+  .progress-handle {
+    position: absolute;
+    top: 50%;
+    width: 12px; height: 12px;
+    background: var(--accent-amber);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    left: 0%;
+    box-shadow: 0 0 0 3px rgba(226, 151, 63, 0.25);
+  }
+  .time-row {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 6px;
+  }
+
+  /* ---------------- Transport ---------------- */
+  .transport {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 4px 6px 18px;
+  }
+  button.transport-btn {
+    border: none;
+    background: rgba(244, 234, 214, 0.08);
+    color: var(--text-cream);
+    border-radius: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.06s ease, background 0.15s ease;
+  }
+  button.transport-btn:hover { background: rgba(244, 234, 214, 0.16); }
+  button.transport-btn:active { transform: translateY(2px); }
+  .btn-prev, .btn-next { width: 44px; height: 44px; }
+  .btn-play {
+    width: 58px; height: 58px;
+    background: var(--accent-amber);
+    color: #211318;
+  }
+  .btn-play:hover { background: #eba758; }
+  button.transport-btn:focus-visible { outline: 2px solid var(--accent-teal); outline-offset: 2px; }
+
+  /* ---------------- Volume ---------------- */
+  .volume-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 6px 16px;
+  }
+  .volume-row svg { flex-shrink: 0; color: var(--text-muted); }
+  input[type="range"].volume-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    flex: 1;
+    height: 4px;
+    border-radius: 4px;
+    background: rgba(244, 234, 214, 0.15);
+    outline: none;
+  }
+  input[type="range"].volume-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: var(--accent-teal);
+    cursor: pointer;
+    box-shadow: 0 0 0 3px rgba(82, 145, 138, 0.25);
+  }
+  input[type="range"].volume-slider::-moz-range-thumb {
+    width: 14px; height: 14px;
+    border: none;
+    border-radius: 50%;
+    background: var(--accent-teal);
+    cursor: pointer;
+  }
+
+  /* ---------------- Playlist ---------------- */
+  .playlist {
+    border-top: 1px solid rgba(244, 234, 214, 0.1);
+    padding-top: 10px;
+  }
+  .playlist-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    padding: 0 6px 8px;
+  }
+  .playlist-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: var(--text-cream);
+    font-family: var(--font-ui);
+    font-size: 13px;
+    text-align: left;
+    padding: 9px 6px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .playlist-item:hover { background: rgba(244, 234, 214, 0.06); }
+  .playlist-item.active { background: rgba(226, 151, 63, 0.14); color: var(--accent-amber); }
+  .playlist-item .track-num { font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); width: 16px; }
+  .playlist-item.active .track-num { color: var(--accent-amber); }
+  .playlist-item .plist-meta { display: flex; flex-direction: column; flex: 1; }
+  .playlist-item .plist-title { font-weight: 600; }
+  .playlist-item .plist-artist { font-size: 11px; color: var(--text-muted); }
+  .playlist-item .plist-dur { font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hub { animation: none; }
+  }

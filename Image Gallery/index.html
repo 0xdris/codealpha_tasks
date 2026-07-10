@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumina Gallery | CodeAlpha Internship</title>
+    <link rel="stylesheet" href="/Image Gallery/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+    <div id="gallery-app">
+        <!-- Hero / Header -->
+        <header class="site-header">
+            <div class="header-glow">
+                <div class="glow-orb orb-1"></div>
+                <div class="glow-orb orb-2"></div>
+            </div>
+            <div class="header-content">
+                <h1 class="site-title">Lumina Gallery</h1>
+                <p class="site-subtitle">A curated collection of moments. Filter, explore, and immerse yourself in the lightbox.</p>
+            </div>
+        </header>
+
+        <!-- Filter Bar -->
+        <nav class="filter-nav">
+            <div class="filter-bar" id="filter-bar">
+                <button data-filter="all" class="filter-btn active">
+                    <i class="fa-solid fa-layer-group"></i>All
+                </button>
+                <button data-filter="nature" class="filter-btn">
+                    <i class="fa-solid fa-leaf"></i>Nature
+                </button>
+                <button data-filter="architecture" class="filter-btn">
+                    <i class="fa-solid fa-city"></i>Architecture
+                </button>
+                <button data-filter="ocean" class="filter-btn">
+                    <i class="fa-solid fa-water"></i>Ocean
+                </button>
+                <button data-filter="abstract" class="filter-btn">
+                    <i class="fa-solid fa-shapes"></i>Abstract
+                </button>
+            </div>
+        </nav>
+
+        <!-- Gallery Grid -->
+        <main class="gallery-main">
+            <div id="gallery-grid" class="gallery-grid"></div>
+            <div id="empty-state" class="empty-state">
+                <i class="fa-regular fa-image"></i>
+                <p>No images found in this category.</p>
+            </div>
+        </main>
+
+        <!-- Lightbox Overlay -->
+        <div id="lightbox" class="lightbox">
+            <button id="lb-close" class="lb-close">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <button id="lb-prev" class="lb-prev">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+
+            <button id="lb-next" class="lb-next">
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+
+            <div class="lb-container">
+                <img id="lb-img" src="" alt="">
+                <div class="lb-info">
+                    <h3 id="lb-title"></h3>
+                    <p class="lb-meta">
+                        <i class="fa-solid fa-camera"></i><span id="lb-cat"></span>
+                        <span class="lb-separator">|</span>
+                        <i class="fa-regular fa-calendar"></i><span id="lb-date"></span>
+                    </p>
+                </div>
+            </div>
+
+            <div id="lb-thumbs" class="lb-thumbs"></div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+            <p>Built with <i class="fa-solid fa-heart"></i> for CodeAlpha Internship</p>
+        </footer>
+    </div>
+
+    <script src="/Image Gallery/script.js"></script>
+</body>
+</html>

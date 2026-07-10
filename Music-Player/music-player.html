@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tape Deck Player</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Sora:wght@400;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/Music-Player/music.css">
+</head>
+<body>
+
+<div class="deck">
+  <div class="brand">
+    <span class="name">Afrobeats &amp; Hip-Hop Mix</span>
+    <span class="model">SIDE&nbsp;A</span>
+  </div>
+
+  <div class="window" id="window">
+    <svg class="reels-svg" viewBox="0 0 260 90" xmlns="http://www.w3.org/2000/svg">
+      <line id="tapeLine" x1="90" y1="45" x2="170" y2="45" stroke="var(--reel-line)" stroke-width="2"/>
+      <g id="leftHub" class="hub">
+        <circle id="leftReel" cx="70" cy="45" r="24" fill="none" stroke="var(--reel-line)" stroke-width="3"/>
+        <circle cx="70" cy="45" r="7" fill="var(--reel-line)"/>
+        <rect x="67" y="26" width="6" height="10" fill="var(--reel-line)"/>
+        <rect x="67" y="54" width="6" height="10" fill="var(--reel-line)"/>
+        <rect x="51" y="42" width="10" height="6" fill="var(--reel-line)"/>
+        <rect x="79" y="42" width="10" height="6" fill="var(--reel-line)"/>
+      </g>
+      <g id="rightHub" class="hub">
+        <circle id="rightReel" cx="190" cy="45" r="10" fill="none" stroke="var(--reel-line)" stroke-width="3"/>
+        <circle cx="190" cy="45" r="7" fill="var(--reel-line)"/>
+        <rect x="187" y="26" width="6" height="10" fill="var(--reel-line)"/>
+        <rect x="187" y="54" width="6" height="10" fill="var(--reel-line)"/>
+        <rect x="171" y="42" width="10" height="6" fill="var(--reel-line)"/>
+        <rect x="199" y="42" width="10" height="6" fill="var(--reel-line)"/>
+      </g>
+    </svg>
+    <div class="vu-bars" id="vuBars"></div>
+  </div>
+
+  <div class="track-info">
+    <div class="track-title" id="trackTitle">—</div>
+    <div class="track-artist" id="trackArtist">—</div>
+  </div>
+
+  <div class="progress-row">
+    <div class="progress-track" id="progressTrack">
+      <div class="progress-fill" id="progressFill"></div>
+      <div class="progress-handle" id="progressHandle"></div>
+    </div>
+    <div class="time-row">
+      <span id="timeElapsed">0:00</span>
+      <span id="timeDuration">0:00</span>
+    </div>
+  </div>
+
+  <div class="transport">
+    <button class="transport-btn btn-prev" id="btnPrev" aria-label="Previous track">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6l9-6v12z"/></svg>
+    </button>
+    <button class="transport-btn btn-play" id="btnPlay" aria-label="Play">
+      <svg id="playIcon" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+    </button>
+    <button class="transport-btn btn-next" id="btnNext" aria-label="Next track">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16 6h2v12h-2zM6 6l9 6-9 6z"/></svg>
+    </button>
+  </div>
+
+  <div class="volume-row">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M3 10v4h4l5 5V5L7 10H3zm13.5 2A4.5 4.5 0 0 0 14 7.97v8.05A4.5 4.5 0 0 0 16.5 12z"/></svg>
+    <input type="range" class="volume-slider" id="volumeSlider" min="0" max="100" value="70">
+  </div>
+
+  <div class="playlist">
+    <div class="playlist-label">Playlist</div>
+    <div id="playlistItems"></div>
+  </div>
+</div>
+<script src="/Music-Player/music.js"></script>
+</body>
+</html>

@@ -1,0 +1,170 @@
+  /* ==========================================================
+     DESIGN TOKENS
+     A retro desk-calculator identity: deep pine-teal chassis,
+     an amber LED-style display, and chunky tactile keys that
+     press down like real hardware buttons.
+     ========================================================== */
+  :root {
+    --chassis: #26312e;
+    --chassis-dark: #1b2422;
+    --screen-bg: #0d1210;
+    --screen-glow: #ff9f1c;
+    --key-number: #f2efe9;
+    --key-number-text: #1b2422;
+    --key-function: #3d4a45;
+    --key-function-text: #eef1ef;
+    --key-operator: #e8622c;
+    --key-operator-text: #fff6ee;
+    --key-equals: #ff9f1c;
+    --key-equals-text: #1b2422;
+    --font-display: 'Space Mono', monospace;
+    --font-ui: 'Manrope', sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at 50% 20%, #33413c 0%, #141a18 70%);
+    font-family: var(--font-ui);
+    padding: 24px;
+  }
+
+  .calculator {
+    width: 340px;
+    max-width: 100%;
+    background: linear-gradient(160deg, var(--chassis) 0%, var(--chassis-dark) 100%);
+    border-radius: 28px;
+    padding: 22px;
+    box-shadow:
+      0 30px 60px rgba(0, 0, 0, 0.55),
+      inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+
+  .brand {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 4px 6px 16px;
+    color: #9fb0aa;
+  }
+
+  .brand .name {
+    font-family: var(--font-ui);
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #cfd8d4;
+  }
+
+  .brand .model {
+    font-family: var(--font-display);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: #6c7c76;
+  }
+
+  /* ---------------- Screen ---------------- */
+  .screen {
+    background: var(--screen-bg);
+    border-radius: 14px;
+    padding: 18px 18px 14px;
+    margin-bottom: 18px;
+    box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.7);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .screen::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(255, 159, 28, 0.05), transparent 40%);
+    pointer-events: none;
+  }
+
+  .expression {
+    min-height: 18px;
+    font-family: var(--font-display);
+    font-size: 13px;
+    color: #a86b2c;
+    text-align: right;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .expression::-webkit-scrollbar { display: none; }
+
+  .result {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 40px;
+    color: var(--screen-glow);
+    text-align: right;
+    text-shadow: 0 0 12px rgba(255, 159, 28, 0.45);
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .result::-webkit-scrollbar { display: none; }
+
+  /* ---------------- Keypad ---------------- */
+  .keypad {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+
+  button.key {
+    border: none;
+    border-radius: 12px;
+    font-family: var(--font-ui);
+    font-weight: 700;
+    font-size: 18px;
+    padding: 16px 0;
+    cursor: pointer;
+    user-select: none;
+    transition: transform 0.06s ease, box-shadow 0.06s ease, filter 0.15s ease;
+    box-shadow: 0 4px 0 rgba(0, 0, 0, 0.35), 0 6px 10px rgba(0, 0, 0, 0.25);
+  }
+
+  button.key:active,
+  button.key.pressed {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.35), 0 2px 4px rgba(0, 0, 0, 0.25);
+  }
+
+  button.key:hover { filter: brightness(1.08); }
+
+  .key-number   { background: var(--key-number);   color: var(--key-number-text); }
+  .key-function { background: var(--key-function); color: var(--key-function-text); }
+  .key-operator { background: var(--key-operator); color: var(--key-operator-text); font-size: 20px; }
+  .key-equals   { background: var(--key-equals);   color: var(--key-equals-text); font-size: 20px; }
+
+  .key-zero { grid-column: span 2; }
+
+  .footnote {
+    text-align: center;
+    font-family: var(--font-display);
+    font-size: 10px;
+    color: #4f5d58;
+    letter-spacing: 0.1em;
+    margin-top: 16px;
+    text-transform: uppercase;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    button.key { transition: none; }
+  }
+
+  button.key:focus-visible {
+    outline: 2px solid var(--screen-glow);
+    outline-offset: 2px;
+  }
